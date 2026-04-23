@@ -10,6 +10,7 @@ const Home = () => {
   const { messages, sendMessage, status, error } = useChat();
   const [input, setInput] = useState('');
   const noMessages = messages.length === 0;
+  const isThinking = status === 'submitted' || status === 'streaming';
 
   const suggestions = [
     'Who are the top contenders this season?',
@@ -77,7 +78,7 @@ const Home = () => {
                   text={message.text}
                 />
               ))}
-              {status === 'streaming' ? <LoadingBubble /> : null}
+              {isThinking ? <LoadingBubble /> : null}
             </div>
           )}
         </section>
