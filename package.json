@@ -14,6 +14,7 @@
     "@ai-sdk/openai": "^3.0.53",
     "@ai-sdk/react": "^3.0.170",
     "@datastax/astra-db-ts": "^2.2.1",
+    "@fontsource/poppins": "^5.2.7",
     "@google/genai": "^1.50.1",
     "@langchain/community": "^1.1.27",
     "@langchain/core": "^1.1.40",

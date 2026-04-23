@@ -2,6 +2,7 @@
 
 import { useChat } from '@ai-sdk/react';
 import { FormEvent, useMemo, useState } from 'react';
+import AppSidebar from './components/AppSidebar';
 import Bubble from './components/Bubble';
 import LoadingBubble from './components/LoadingBubble';
 import PromptSuggestionsRow from './components/PromptSuggestionsRow';
@@ -46,57 +47,99 @@ const Home = () => {
     [messages],
   );
 
+  const handleNewChat = () => {
+    window.location.href = '/';
+  };
+
   return (
-    <main className="page-shell">
-      <section className="chat-card">
-        <header className="topbar">
-          <div>
-            <p className="eyebrow">BTMS Assistant</p>
-            <h1>BTMS BOT</h1>
-          </div>
-        </header>
+    <div className="app-shell">
+      <AppSidebar onNewChat={handleNewChat} />
 
-        <section className="chat-body" aria-live="polite">
-          {noMessages ? (
-            <div className="empty-state">
-              <h2 style={{marginBottom: '16px'}}>How can I help you today?</h2>
-              <PromptSuggestionsRow
-                suggestions={suggestions}
-                onSelect={onSuggestionClick}
-              />
+      <div className="app-main">
+        <main className="chat-stage">
+          <header className="stage-header">
+            <div className="stage-header-inner">
+              <div>
+                <p className="stage-eyebrow">Smart assistant</p>
+                <h1 className="stage-title">How can we help?</h1>
+              </div>
+              <div className="stage-badge" title="Context from your vector index">
+                <span className="stage-badge-dot" aria-hidden />
+                Knowledge-linked
+              </div>
             </div>
-          ) : (
-            <div className="message-list">
-              {mappedMessages.map((message) => (
-                <Bubble
-                  key={message.id}
-                  role={message.role === 'user' ? 'user' : 'assistant'}
-                  text={message.text}
+          </header>
+
+          <section className="chat-panel" aria-live="polite">
+            {noMessages ? (
+              <div className="empty-state">
+                <div className="empty-state-icon" aria-hidden>
+                  <span />
+                </div>
+                <h2 className="empty-state-title">Start with a question</h2>
+                <p className="empty-state-lead">
+                  Choose a suggestion or describe what you need — answers are
+                  grounded in your BTMS documentation.
+                </p>
+                <PromptSuggestionsRow
+                  suggestions={suggestions}
+                  onSelect={onSuggestionClick}
                 />
-              ))}
-              {isThinking ? <LoadingBubble /> : null}
-            </div>
-          )}
-        </section>
+              </div>
+            ) : (
+              <div className="message-list">
+                {mappedMessages.map((message) => (
+                  <Bubble
+                    key={message.id}
+                    role={message.role === 'user' ? 'user' : 'assistant'}
+                    text={message.text}
+                  />
+                ))}
+                {isThinking ? <LoadingBubble /> : null}
+              </div>
+            )}
+          </section>
 
-        <form className="input-row" onSubmit={onSubmit}>
-          <input
-            className="question-box"
-            onChange={(event) => setInput(event.target.value)}
-            value={input}
-            placeholder="Ask about the Public app, POS, Inspector, Admin, or planned AI features..."
-          />
-          <button type="submit" className="send-button" disabled={!input.trim()}>
-            Send
-          </button>
-        </form>
-        {error ? (
-          <p className="error-text">
-            Request failed: {error.message}. Check Gemini quota/billing.
-          </p>
-        ) : null}
-      </section>
-    </main>
+          <form className="composer" onSubmit={onSubmit}>
+            <div className="composer-inner">
+              <input
+                className="composer-input"
+                onChange={(event) => setInput(event.target.value)}
+                value={input}
+                placeholder="Ask about the Public app, POS, Inspector, Admin, or planned AI features…"
+                aria-label="Message"
+              />
+              <button
+                type="submit"
+                className="composer-send"
+                disabled={!input.trim()}
+              >
+                <span>Send</span>
+                <svg
+                  className="composer-send-icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+            </div>
+            {error ? (
+              <p className="composer-error" role="alert">
+                {error.message}. Check API keys and quotas.
+              </p>
+            ) : null}
+          </form>
+        </main>
+      </div>
+    </div>
   );
 };
 

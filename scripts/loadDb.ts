@@ -76,6 +76,7 @@ const loadSampleData = async () => {
     const chunks = await splitter.splitText(content);
     for (const chunk of chunks) {
       const result = await googleAI.models.embedContent({
+        // Keep in sync with app/api/chat/route.ts (RAG_EMBEDDING_*).
         model: 'gemini-embedding-2-preview',
         contents: [chunk],
         config: {
