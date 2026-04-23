@@ -6,7 +6,7 @@ type BubbleProps = {
 const Bubble = ({ role, text }: BubbleProps) => {
   return (
     <article className={`bubble ${role}`}>
-      <p className="role-label">{role === 'user' ? 'You' : 'F1GPT'}</p>
+      <p className="role-label">{role === 'user' ? 'You' : 'BTMS BOT'}</p>
       <p className="bubble-text">{text || '...'}</p>
     </article>
   );

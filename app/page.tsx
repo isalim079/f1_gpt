@@ -13,10 +13,10 @@ const Home = () => {
   const isThinking = status === 'submitted' || status === 'streaming';
 
   const suggestions = [
-    'Who are the top contenders this season?',
-    'Explain F1 tire strategy like I am new.',
-    'What made Senna so iconic?',
-    'How does DRS impact overtaking?',
+    'What is BTMS?',
+    'How does BTMS work?',
+    'What are the benefits of BTMS?',
+    'How to get started with BTMS?',
   ];
 
   const onSuggestionClick = (value: string) => {
@@ -51,19 +51,15 @@ const Home = () => {
       <section className="chat-card">
         <header className="topbar">
           <div>
-            <p className="eyebrow">F1 Research Assistant</p>
-            <h1>F1GPT</h1>
+            <p className="eyebrow">BTMS Assistant</p>
+            <h1>BTMS BOT</h1>
           </div>
         </header>
 
         <section className="chat-body" aria-live="polite">
           {noMessages ? (
             <div className="empty-state">
-              <h2>How can I help you today?</h2>
-              <p>
-                Ask race strategy, standings, team performance, or historical
-                comparisons.
-              </p>
+              <h2 style={{marginBottom: '16px'}}>How can I help you today?</h2>
               <PromptSuggestionsRow
                 suggestions={suggestions}
                 onSelect={onSuggestionClick}
@@ -88,7 +84,7 @@ const Home = () => {
             className="question-box"
             onChange={(event) => setInput(event.target.value)}
             value={input}
-            placeholder="Ask about drivers, teams, circuits, or race strategy..."
+            placeholder="Ask about the Public app, POS, Inspector, Admin, or planned AI features..."
           />
           <button type="submit" className="send-button" disabled={!input.trim()}>
             Send

@@ -1,0 +1,217 @@
+[
+  {
+    "title": "BTMS definition",
+    "text": "BTMS stands for Bus Transport Management System. It is an end-to-end software platform for bus operators and passengers, covering ticketing, scheduling, sales channels, on-board verification, administration, and analytics in one coherent system.",
+    "source_url": "BTMS knowledge base"
+  },
+  {
+    "title": "What is BTMS?",
+    "text": "BTMS is the Bus Transport Management System: a suite of applications (Public, POS, Inspector, and Admin) that together manage bus routes, seat inventory, bookings, payments, staff workflows, and passenger communications. It is designed for operators who need both online self-service and assisted or offline sales.",
+    "source_url": "BTMS knowledge base"
+  },
+  {
+    "title": "How does BTMS work?",
+    "text": "Passengers typically use the Public Application to search trips, pick seats, enter passenger details, pay (including a demo payment mode), and receive a booking reference. Agents and conductors use the POS Application for counter and on-board sales, returns by PNR, and trip reports. Inspectors use a mobile-first Inspector Application to download manifests, scan tickets offline, and sync results. Operators configure routes, users, and schedules in the Admin Application with role-based access. Offline-capable modules sync when connectivity returns, with conflict handling for overlapping seat or check-in states.",
+    "source_url": "BTMS knowledge base"
+  },
+  {
+    "title": "What are the benefits of BTMS?",
+    "text": "Benefits include a unified booking journey for passengers (guest or logged-in, including Google or email login), rewards points and alerts for trips and expiring points, POS resilience in low connectivity, on-route inspection with offline manifests, clear separation of System Admin vs Operator Admin permissions, and a roadmap of AI features such as demand forecasting, dynamic pricing suggestions, intelligent search, chatbot support, route optimization, crew scheduling, and QR forgery detection.",
+    "source_url": "BTMS knowledge base"
+  },
+  {
+    "title": "How to get started with BTMS?",
+    "text": "End users open the Public Application to search by origin, destination, and date, choose single or round trip, then follow seat selection, passenger details, fare summary, and payment to confirmation. Sales staff sign into the POS Application to sell tickets, handle running-trip sales where allowed, and process returns according to policy. Inspectors select a trip, download the manifest for offline work, verify passengers, and sync when online. Administrators begin in the Admin Application by defining permissions, stations, routes, crews, and schedules according to their role.",
+    "source_url": "BTMS knowledge base"
+  },
+  {
+    "title": "Public Application Introduction",
+    "text": "The Public Application serves as the customer-facing interface of the Bus Ticket Management System (BTMS). It is designed to provide end-users with a seamless and intuitive platform for searching for bus schedules, reserving tickets, processing payments, and managing their travel preferences[cite: 4, 5].",
+    "source_url": "BTMS PDF Page 1"
+  },
+  {
+    "title": "Public Application Structure",
+    "text": "The Public Application is a web and mobile application-based platform accessible to all end users[cite: 8]. It supports both authenticated and guest sessions, with enhanced functionality available upon login[cite: 9]. The application is structured to facilitate the complete ticket booking lifecycle, from search to confirmation[cite: 10].",
+    "source_url": "BTMS PDF Page 1"
+  },
+  {
+    "title": "Google Login Integration",
+    "text": "The Public Application features Google Login Integration, allowing users to authenticate using their Google credentials[cite: 13]. This feature simplifies the registration and login process, enabling secure access to personal data, booking history, and rewards[cite: 14].",
+    "source_url": "BTMS PDF Page 1"
+  },
+  {
+    "title": "Standard Email Login",
+    "text": "In addition to Google integration, registered users can also access the application using standard login methods, which require their registered email and password credentials[cite: 15].",
+    "source_url": "BTMS PDF Page 1"
+  },
+  {
+    "title": "Bus Search Parameters",
+    "text": "Users can search for available bus services by providing origin and destination locations, as well as the intended travel date[cite: 17, 18]. The search engine returns a list including operator details, departure times, arrival times, seat availability, and fare information[cite: 22].",
+    "source_url": "BTMS PDF Page 2"
+  },
+  {
+    "title": "Trip Type Selection",
+    "text": "The system allows users to select between a Single Trip (one-way travel) and a Round Trip (two-way travel)[cite: 19, 20]. For round trips, the system allows users to specify separate dates for the outward and return legs[cite: 21].",
+    "source_url": "BTMS PDF Page 2"
+  },
+  {
+    "title": "Booking Workflow: Seat Selection",
+    "text": "Step 1 of the ticket booking workflow is Seat Selection. An interactive seat layout displays available and booked seats, allowing users to select their preferred seats directly on the interface[cite: 24, 25].",
+    "source_url": "BTMS PDF Page 2"
+  },
+  {
+    "title": "Booking Workflow: Passenger Details",
+    "text": "Step 2 of the ticket booking workflow requires users to input passenger information. This includes the passenger's name, gender, and PIN for identification purposes[cite: 24, 26].",
+    "source_url": "BTMS PDF Page 2"
+  },
+  {
+    "title": "Booking Workflow: Fare Summary",
+    "text": "Step 3 of the booking workflow presents a detailed fare summary. This breakdown includes the base fare, applicable taxes, and any discounts applied to the total amount[cite: 24, 27].",
+    "source_url": "BTMS PDF Page 2"
+  },
+  {
+    "title": "Online Payment Demo Mode",
+    "text": "The application includes a demonstration payment gateway to simulate transactions[cite: 28, 29]. While fully functional in workflow, it operates in demo mode, allowing users to complete bookings without real financial transactions[cite: 30].",
+    "source_url": "BTMS PDF Page 2"
+  },
+  {
+    "title": "Payment Module Capabilities",
+    "text": "The simulated payment module supports the entry of payment credentials within a secure environment and provides transaction confirmation alongside receipt generation[cite: 31, 32].",
+    "source_url": "BTMS PDF Page 2"
+  },
+  {
+    "title": "Rewards Program Functionality",
+    "text": "Logged-in users have access to a rewards system that tracks accumulated points based on booking activity[cite: 33, 35]. Points can be applied for rewards or discounts either automatically or manually during checkout[cite: 35, 36].",
+    "source_url": "BTMS PDF Pages 2-3"
+  },
+  {
+    "title": "Booking Confirmation Process",
+    "text": "Upon successful payment, the system generates a unique booking reference number[cite: 38, 39]. A confirmation page summarizes ticket details, passenger info, and seat assignments[cite: 40].",
+    "source_url": "BTMS PDF Page 3"
+  },
+  {
+    "title": "Single Trip Booking Flow Step-by-Step",
+    "text": "The Single Trip flow follows these steps: 1. Select Single Trip. 2. Enter origin, destination, and date. 3. System displays available buses. 4. User selects bus/seats and enters details. 5. User pays and receives confirmation[cite: 43, 44, 45, 46, 47, 48].",
+    "source_url": "BTMS PDF Page 3"
+  },
+  {
+    "title": "Round Trip Booking Flow Step-by-Step",
+    "text": "The Round Trip flow includes: 1. Select Round Trip. 2. Enter origin, destination, and onward/return dates. 3. Select onward journey seats. 4. Prompt for return journey selection. 5. Select return seats. 6. Process combined payment and confirmation[cite: 49, 50, 51, 52, 53, 54, 55, 56].",
+    "source_url": "BTMS PDF Page 3"
+  },
+  {
+    "title": "Trip Reminder Notifications",
+    "text": "Automated notifications via email, SMS, or push will remind users of upcoming trips[cite: 60, 62]. Timing is configurable, such as 24 hours and 2 hours prior to departure[cite: 63].",
+    "source_url": "BTMS PDF Page 4"
+  },
+  {
+    "title": "Trip Status Alerts",
+    "text": "Real-time notifications regarding schedule changes, delays, cancellations, or boarding point modifications will keep passengers informed of disruptions[cite: 65, 66, 67].",
+    "source_url": "BTMS PDF Page 4"
+  },
+  {
+    "title": "Reward Expiration Alerts",
+    "text": "Proactive notifications will inform users when reward points are approaching expiration[cite: 68, 69]. Alerts are sent at intervals of 30 days, 7 days, and 1 day before points expire[cite: 70].",
+    "source_url": "BTMS PDF Page 4"
+  },
+  {
+    "title": "Personalized Trip Recommendations AI",
+    "text": "An AI-powered recommendation engine will analyze booking history, frequent routes, and preferred times to suggest relevant trips on the user dashboard[cite: 73, 74, 76].",
+    "source_url": "BTMS PDF Pages 4-5"
+  },
+  {
+    "title": "Dynamic Pricing Optimization AI",
+    "text": "Machine learning algorithms will analyze demand, seasonality, and seat availability to suggest optimal fare adjustments[cite: 77, 78]. This maximizes revenue for operators while remaining competitive[cite: 79].",
+    "source_url": "BTMS PDF Page 5"
+  },
+  {
+    "title": "Intelligent Search & Autocomplete",
+    "text": "Enhanced search leveraging NLP will understand flexible queries like 'buses from X to Y this Friday evening'[cite: 80, 81]. It includes predictive autocomplete and handling of misspellings[cite: 82].",
+    "source_url": "BTMS PDF Page 5"
+  },
+  {
+    "title": "Chatbot Assistant Capabilities",
+    "text": "A 24/7 AI conversational agent will answer FAQs about policies, assist with seat selection/modifications, and provide real-time trip status updates[cite: 83, 84, 85, 86, 87].",
+    "source_url": "BTMS PDF Page 5"
+  },
+  {
+    "title": "Demand Forecasting AI",
+    "text": "AI models will forecast demand for specific routes and periods[cite: 88, 89]. Insights can be surfaced to users (e.g., 'High demand-book soon') and to administrators for fleet allocation[cite: 90].",
+    "source_url": "BTMS PDF Page 5"
+  },
+  {
+    "title": "POS Application Introduction",
+    "text": "The POS (Point of Sale) Application is designed for authorized sales agents, counter staff, and conductors to facilitate assisted ticket sales at physical or virtual points[cite: 96, 97, 98, 99].",
+    "source_url": "BTMS PDF Page 6"
+  },
+  {
+    "title": "POS Offline Resilience",
+    "text": "The POS Application is optimized for high transaction throughput and offline resilience, ensuring operation even in low-connectivity environments[cite: 101, 103].",
+    "source_url": "BTMS PDF Page 6"
+  },
+  {
+    "title": "POS Running Trip Sales",
+    "text": "POS users can sell tickets for trips already in progress (on-board or last-minute sales)[cite: 120, 122]. Seats marked as 'sold' or 'checked-in' are strictly unavailable for resale[cite: 124, 125].",
+    "source_url": "BTMS PDF Page 7"
+  },
+  {
+    "title": "POS Ticket Return Management",
+    "text": "Agents can process returns and refunds by retrieving a ticket by PNR[cite: 128, 131, 132]. The system validates eligibility based on cancellation policies and trip status[cite: 133, 134, 135].",
+    "source_url": "BTMS PDF Page 7"
+  },
+  {
+    "title": "Trip Report Management in POS",
+    "text": "POS users generate reports showing total seats available, seats sold, passenger details, and check-in status[cite: 139, 141, 142, 144, 145, 146].",
+    "source_url": "BTMS PDF Page 8"
+  },
+  {
+    "title": "Inspector Application Overview",
+    "text": "The Inspector Application is a mobile-first interface for bus inspectors to perform on-route ticket verification and passenger validation[cite: 309, 310].",
+    "source_url": "BTMS PDF Page 15"
+  },
+  {
+    "title": "Inspector Offline Manifest Download",
+    "text": "Inspectors select a trip to download the manifest to a local SQLite database[cite: 343, 345, 346]. This includes seat layout, passenger names, and QR/barcode data for offline scanning[cite: 347, 349, 350, 352, 355].",
+    "source_url": "BTMS PDF Page 16"
+  },
+  {
+    "title": "Offline Ticket Sales Workflow",
+    "text": "Inspectors can sell available seats offline[cite: 410, 420]. The system calculates the fare, the passenger pays cash, and a local ticket with an 'OFF_' prefix is generated[cite: 430, 431, 432, 433, 434].",
+    "source_url": "BTMS PDF Pages 18-19"
+  },
+  {
+    "title": "Conflict Resolution in Offline Sync",
+    "text": "When syncing, the system identifies double check-ins or seat conflicts (e.g., seat sold online after manifest download)[cite: 488, 489, 490, 492]. Rule-based or supervisor-led resolution is applied[cite: 494, 495, 496].",
+    "source_url": "BTMS PDF Page 20"
+  },
+  {
+    "title": "Baggage Registration Module",
+    "text": "A future module for the POS app will record bag count, type (suitcase, cargo), and weight[cite: 229, 230, 232, 234]. It assigns unique tags associated with passenger tickets[cite: 235, 236].",
+    "source_url": "BTMS PDF Page 11"
+  },
+  {
+    "title": "AI QR Forgery Detection",
+    "text": "ML models will analyze scanned QR codes for signs of tampering or cloned data[cite: 600, 601, 605, 608]. This works as a lightweight on-device model for offline detection[cite: 611, 612].",
+    "source_url": "BTMS PDF Page 24"
+  },
+  {
+    "title": "Admin Application Overview",
+    "text": "The Admin Application is the central hub for system configuration, user permissions, and trip scheduling[cite: 715, 716, 717]. It enforces strict Role-Based Access Control (RBAC)[cite: 723].",
+    "source_url": "BTMS PDF Page 29"
+  },
+  {
+    "title": "System Admin vs Operator Admin",
+    "text": "System Admins have unrestricted access to all modules and user permissions[cite: 726, 728, 731]. Operator Admins are restricted to assigned stations, routes, and crew management[cite: 736, 738, 740, 741, 742].",
+    "source_url": "BTMS PDF Pages 29-30"
+  },
+  {
+    "title": "Dynamic Route Optimization AI",
+    "text": "An AI engine will analyze historical demand to recommend route adjustments, identify underperforming stops, and discover new underserved corridors[cite: 874, 876, 879, 880, 881].",
+    "source_url": "BTMS PDF Page 35"
+  },
+  {
+    "title": "Automated Crew Scheduling AI",
+    "text": "This AI system assigns drivers based on labor laws, rest periods, and shift preferences[cite: 911, 913, 916, 917]. It ensures fair workload distribution and suggests replacements for absences[cite: 918, 919].",
+    "source_url": "BTMS PDF Page 37"
+  }
+]

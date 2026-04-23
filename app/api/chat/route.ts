@@ -55,15 +55,27 @@ const getDocTitle = (doc: Record<string, unknown>): string => {
   return '';
 };
 
+const getDocSourceUrl = (doc: Record<string, unknown>): string => {
+  if (typeof doc.source_url === 'string' && doc.source_url.trim()) {
+    return doc.source_url.trim();
+  }
+  return '';
+};
+
 const buildContextFromDocs = (docs: Array<Record<string, unknown>>) =>
   docs
     .map((doc) => {
       const title = getDocTitle(doc);
       const text = getDocText(doc);
+      const sourceUrl = getDocSourceUrl(doc);
       if (!text) {
         return '';
       }
-      return title ? `${title}\n${text}` : text;
+      const lines = [title ? `${title}\n${text}` : text];
+      if (sourceUrl) {
+        lines.push(`Source: ${sourceUrl}`);
+      }
+      return lines.join('\n');
     })
     .filter(Boolean)
     .join('\n\n---\n\n');
@@ -92,7 +104,7 @@ const getKeywordFallbackContext = async (
     {},
     {
       limit: 50,
-      projection: { title: 1, text: 1, content: 1 },
+      projection: { title: 1, text: 1, content: 1, source_url: 1 },
     },
   );
   const docs = (await cursor.toArray()) as Array<Record<string, unknown>>;
@@ -114,7 +126,7 @@ const getKeywordFallbackContext = async (
     })
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
+    .slice(0, 6)
     .map((item) => item.doc);
 
   if (shouldLogAstraDebug) {
@@ -166,8 +178,8 @@ const getContext = async (question: string): Promise<string> => {
       {},
       {
         sort: { $vectorize: question },
-        limit: 3,
-        projection: { title: 1, text: 1, content: 1 },
+        limit: 6,
+        projection: { title: 1, text: 1, content: 1, source_url: 1 },
       },
     );
     const docs = (await cursor.toArray()) as Array<Record<string, unknown>>;
@@ -203,8 +215,8 @@ const getContext = async (question: string): Promise<string> => {
         {},
         {
           sort: { $vector: vector },
-          limit: 3,
-          projection: { title: 1, text: 1, content: 1 },
+          limit: 6,
+          projection: { title: 1, text: 1, content: 1, source_url: 1 },
         },
       );
       const docs = (await cursor.toArray()) as Array<Record<string, unknown>>;
@@ -231,11 +243,11 @@ export async function POST(req: Request) {
 
     const context = await getContext(question);
 
-    const prompt = `You are F1GPT, a Formula 1 expert.
+    const prompt = `You are BTMS BOT, the assistant for BTMS (Bus Transport Management System).
 
 Use the CONTEXT below to answer the QUESTION.
-- Prefer context-grounded answers.
-- If context is weak, use general F1 knowledge and clearly say so.
+- Prefer answers grounded in the context; mention the Source line when it helps the user trace documentation.
+- If the context is empty or clearly unrelated, say you could not find it in the knowledge base—do not invent BTMS facts.
 - Be concise and practical.
 
 CONTEXT:

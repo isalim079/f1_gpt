@@ -1,0 +1,22 @@
+[
+  {
+    "title": "What is BTMS?",
+    "text": "What is BTMS? BTMS stands for Bus Transport Management System (also described as a bus ticket and operations platform). It is the name of the software ecosystem that includes the Public Application for passengers, the POS Application for agents and conductors, the Inspector Application for on-route checks, and the Admin Application for configuration and RBAC. Asking \"what is BTMS\" or \"what does BTMS mean\" refers to this same Bus Transport Management System.",
+    "source_url": "BTMS suggestion FAQ"
+  },
+  {
+    "title": "How does BTMS work?",
+    "text": "How does BTMS work? BTMS works by connecting several apps: passengers use the Public Application to search routes, choose single or round trip, select seats, enter passenger details, review fares, pay (including a demo gateway), and receive a booking reference and confirmation. Staff use POS for assisted sales, running-trip sales where allowed, returns by PNR, and trip reports. Inspectors download a trip manifest to SQLite, scan QR or barcodes offline, sell offline seats with OFF_ tickets when permitted, then sync. Admins manage routes, schedules, users, and permissions. Offline modules resync with rule-based or supervisor conflict resolution when connectivity returns.",
+    "source_url": "BTMS suggestion FAQ"
+  },
+  {
+    "title": "What are the benefits of BTMS?",
+    "text": "What are the benefits of BTMS? Benefits include one end-to-end flow for passengers from search to confirmation; guest or authenticated access with Google or email login; rewards points and checkout discounts; configurable trip reminders and disruption alerts; reward expiration reminders; POS throughput and offline resilience; inspector offline manifests and verification; simulated online payments for demos; planned AI such as trip recommendations, dynamic pricing, NLP search, a 24/7 chatbot, demand forecasting, route optimization, automated crew scheduling, and on-device QR forgery checks; and strict admin RBAC separating system-wide vs operator-scoped roles.",
+    "source_url": "BTMS suggestion FAQ"
+  },
+  {
+    "title": "How to get started with BTMS?",
+    "text": "How to get started with BTMS? As a passenger, open the Public Application, pick single or round trip, enter origin, destination, and travel date(s), choose a bus from results, complete seat selection (step 1), passenger name/gender/PIN (step 2), review the fare summary (step 3), complete demo payment, then keep your booking reference from the confirmation page. As POS staff, sign in, sell tickets or process returns using PNR, and use trip reports as needed. As an inspector, select your trip and download the manifest before going offline. As an admin, start in the Admin Application with your assigned role to configure stations, routes, crews, or system permissions.",
+    "source_url": "BTMS suggestion FAQ"
+  }
+]

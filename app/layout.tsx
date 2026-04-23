@@ -1,8 +1,8 @@
 import './global.css';
 
 export const metadata = {
-  title: 'F1GPT',
-  description: 'F1GPT is a chatbot that can answer questions about Formula 1',
+  title: 'BTMS BOT',
+  description: 'BTMS BOT is a chatbot that can answer questions about BTMS',
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
